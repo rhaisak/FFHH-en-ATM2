@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Factores Humanos en ATM – Set 2</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;padding:20px}
+.container{max-width:1100px;margin:auto;background:#fff;padding:20px;border-radius:8px}
+h1{text-align:center}
+.question{margin-bottom:16px}
+.options button{display:block;width:100%;margin:4px 0;padding:10px;border:1px solid #ccc;border-radius:5px;cursor:pointer;background:#eee;text-align:left}
+.options button.correct{background:#c8f7c5;border-color:#2ecc71}
+.options button.wrong{background:#f7c5c5;border-color:#e74c3c}
+.explanation{font-size:.9em;margin-top:5px}
+#score{font-weight:bold;margin:15px 0}
+#final{display:none;text-align:center}
+#finish{background:#333;color:#fff;padding:10px 20px;border:none;border-radius:5px;cursor:pointer}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Factores Humanos en ATM – Set 2 (50 preguntas)</h1>
+<div id="score">Aciertos: 0 | Errores: 0</div>
+<div id="quiz"></div>
+<button id="finish" onclick="finishTest()">Finalizar test</button>
+<div id="final"></div>
+</div>
+
+<script>
+const questions = [
+{q:"1. En FFHH, el rendimiento humano depende de:",a:["La motivación únicamente","La interacción persona–tarea–entorno","La tecnología","La experiencia"],c:1,e:"Enfoque sistémico."},
+{q:"2. Un error activo se produce:",a:["En diseño","En la organización","En la operación directa","En la normativa"],c:2,e:"Nivel operativo."},
+{q:"3. Las defensas del sistema tienen como objetivo:",a:["Eliminar personas","Evitar errores","Mitigar consecuencias","Aumentar carga"],c:2,e:"No evitan todos los errores."},
+{q:"4. El modelo HFACS amplía:",a:["SHELL","Queso Suizo","TEM","CRM"],c:1,e:"Clasificación de errores."},
+{q:"5. HFACS incluye niveles organizacionales:",a:["No","Parcialmente","Sí","Solo técnicos"],c:2,e:"Incluye gestión."},
+
+{q:"6. La automatización puede degradar:",a:["La velocidad","La conciencia situacional","La comunicación","La normativa"],c:1,e:"Automation surprise."},
+{q:"7. La dependencia excesiva de automatismos genera:",a:["Confianza","Complacencia","Mejor SA","Redundancia"],c:1,e:"Trampa típica."},
+{q:"8. La vigilancia sostenida se ve afectada por:",a:["Alta carga","Monotonía","Estrés agudo","Ruido"],c:1,e:"Baja estimulación."},
+{q:"9. La multitarea en ATM:",a:["Mejora rendimiento","Reduce errores","Aumenta carga","Es neutra"],c:2,e:"Limitación cognitiva."},
+{q:"10. El sesgo de confirmación consiste en:",a:["Buscar evidencia contraria","Ignorar datos previos","Favorecer información esperada","Cambiar decisión"],c:2,e:"Sesgo cognitivo."},
+
+{q:"11. El sesgo de anclaje afecta a:",a:["Memoria","Decisión","Atención","Motricidad"],c:1,e:"Toma de decisiones."},
+{q:"12. El pensamiento prospectivo permite:",a:["Reaccionar","Anticipar","Ejecutar","Recordar"],c:1,e:"Proyección futura."},
+{q:"13. La toma de decisiones naturalista se basa en:",a:["Análisis exhaustivo","Reconocimiento de patrones","Reglas fijas","Probabilidad"],c:1,e:"Experiencia."},
+{q:"14. Un atajo mental es un:",a:["Error","Heurístico","Procedimiento","Sesgo"],c:1,e:"Heurística."},
+{q:"15. El exceso de confianza puede provocar:",a:["Mejor rendimiento","Subestimación del riesgo","Mayor atención","Fatiga"],c:1,e:"Riesgo operativo."},
+
+{q:"16. La comunicación en bucle cerrado requiere:",a:["Mensaje claro","Colación","Confirmación","Todas"],c:3,e:"Proceso completo."},
+{q:"17. El ruido en comunicación puede ser:",a:["Solo acústico","Solo técnico","Físico o cognitivo","Irrelevante"],c:2,e:"Múltiples fuentes."},
+{q:"18. La estandarización del lenguaje reduce:",a:["Flexibilidad","Ambigüedad","Carga","Tiempo"],c:1,e:"Objetivo fraseología."},
+{q:"19. La coordinación eficaz implica:",a:["Jerarquía rígida","Intercambio oportuno","Autonomía total","Silencio"],c:1,e:"Trabajo en equipo."},
+{q:"20. El liderazgo efectivo en ATM es:",a:["Autoritario","Situacional","Pasivo","Formal"],c:1,e:"Adaptativo."},
+
+{q:"21. La fatiga crónica se asocia a:",a:["Recuperación rápida","Estrés puntual","Déficit acumulado","Eustrés"],c:2,e:"Acumulativa."},
+{q:"22. El ritmo circadiano se regula principalmente por:",a:["Comida","Luz","Ejercicio","Ruido"],c:1,e:"Señal principal."},
+{q:"23. El jet lag se produce por:",a:["Falta de sueño","Cambio de huso","Estrés","Trabajo nocturno"],c:1,e:"Desfase circadiano."},
+{q:"24. El FRMS complementa:",a:["SMS","CRM","TEM","HF"],c:0,e:"Parte del SMS."},
+{q:"25. Una siesta estratégica:",a:["Siempre empeora","No sirve","Puede mejorar alerta","Es peligrosa"],c:2,e:"Uso controlado."},
+
+{q:"26. El estrés crónico puede provocar:",a:["Mejor SA","Agotamiento","Mayor motivación","Eustrés"],c:1,e:"Burnout."},
+{q:"27. El burnout se caracteriza por:",a:["Alta energía","Cinismo y agotamiento","Motivación","Aprendizaje"],c:1,e:"Síndrome laboral."},
+{q:"28. El apoyo social en equipos:",a:["Reduce rendimiento","No influye","Mejora resiliencia","Genera conflicto"],c:2,e:"Protector."},
+{q:"29. El CISM actúa:",a:["Antes del suceso","Durante","Después","Siempre"],c:2,e:"Post-evento."},
+{q:"30. La confidencialidad en CISM es:",a:["Opcional","Limitada","Esencial","Secundaria"],c:2,e:"Principio básico."},
+
+{q:"31. Un error de regla ocurre cuando:",a:["No hay reglas","La regla es incorrecta","Falla atención","Hay lapsus"],c:1,e:"Rule-based mistake."},
+{q:"32. Un error de habilidad se asocia a:",a:["Decisión","Planificación","Ejecución automática","Análisis"],c:2,e:"Slip."},
+{q:"33. La detección temprana del error permite:",a:["Evitar sanción","Recuperación","Justificación","Reporte"],c:1,e:"Error management."},
+{q:"34. El TEM se centra en:",a:["Causas","Gestión operativa","Sanciones","Normas"],c:1,e:"Gestión diaria."},
+{q:"35. La resiliencia del sistema es la capacidad de:",a:["Evitar todo fallo","Adaptarse y recuperarse","Sancionar","Resistir cambios"],c:1,e:"Definición clave."},
+
+{q:"36. La variabilidad humana aporta:",a:["Solo riesgo","Rigidez","Adaptabilidad","Ineficiencia"],c:2,e:"Visión Safety II."},
+{q:"37. La cultura organizacional influye en:",a:["Tecnología","Conductas","Meteorología","Capacidad"],c:1,e:"Comportamientos."},
+{q:"38. Una cultura punitiva tiende a:",a:["Aumentar reportes","Reducir reportes","Mejorar aprendizaje","Eliminar errores"],c:1,e:"Efecto negativo."},
+{q:"39. El reporte voluntario es eficaz si:",a:["Hay sanción","Es anónimo y protegido","Es obligatorio","Es público"],c:1,e:"Confianza."},
+{q:"40. La Just Culture excluye:",a:["Errores honestos","Conductas negligentes","Aprendizaje","Reporte"],c:1,e:"Límite claro."},
+
+{q:"41. El diseño centrado en el humano busca:",a:["Reducir costes","Ajustar sistemas a capacidades","Aumentar automatización","Eliminar formación"],c:1,e:"Human-centred design."},
+{q:"42. La ergonomía cognitiva trata de:",a:["Posturas","Interfaces mentales","Iluminación","Ruido"],c:1,e:"Procesos mentales."},
+{q:"43. La ergonomía física se centra en:",a:["Memoria","Atención","Posturas y esfuerzo","Decisión"],c:2,e:"Aspectos físicos."},
+{q:"44. La ergonomía organizacional aborda:",a:["Turnos y estructura","Pantallas","Teclados","Sonido"],c:0,e:"Organización del trabajo."},
+{q:"45. Un mal diseño de turnos incrementa:",a:["Capacidad","Fatiga","Motivación","Seguridad"],c:1,e:"Riesgo HF."},
+
+{q:"46. La formación en FFHH debe integrar:",a:["Teoría","Práctica","Casos reales","Todas"],c:3,e:"Aprendizaje completo."},
+{q:"47. El entrenamiento recurrente permite:",a:["Olvidar procedimientos","Mantener competencias","Reducir personal","Evitar reportes"],c:1,e:"Clave ATM."},
+{q:"48. El feedback efectivo debe ser:",a:["General","Tardío","Específico y oportuno","Punitivo"],c:2,e:"Mejora desempeño."},
+{q:"49. El objetivo de FFHH en ATM es:",a:["Culpar","Optimizar interacción humano-sistema","Eliminar errores","Reducir costes"],c:1,e:"Propósito central."},
+{q:"50. La seguridad operacional se maximiza cuando:",a:["No hay errores","El sistema aprende","Se sanciona","Se automatiza todo"],c:1,e:"Aprendizaje continuo."}
+];
+
+let score=0, errors=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach(q=>{
+const div=document.createElement("div");
+div.className="question";
+div.innerHTML=`<p><b>${q.q}</b></p>`;
+const opts=document.createElement("div");
+opts.className="options";
+q.a.forEach((opt,j)=>{
+const b=document.createElement("button");
+b.innerText=String.fromCharCode(97+j)+") "+opt;
+b.onclick=()=>{
+if(b.classList.contains("correct")||b.classList.contains("wrong")) return;
+if(j===q.c){ b.classList.add("correct"); score++; }
+else{ b.classList.add("wrong"); errors++; opts.children[q.c].classList.add("correct"); }
+document.getElementById("score").innerText=`Aciertos: ${score} | Errores: ${errors}`;
+const exp=document.createElement("div");
+exp.className="explanation";
+exp.innerText=q.e;
+div.appendChild(exp);
+};
+opts.appendChild(b);
+});
+div.appendChild(opts);
+quiz.appendChild(div);
+});
+
+function finishTest(){
+const nota=Math.max(0, score - errors*0.33).toFixed(2);
+const final=document.getElementById("final");
+final.style.display="block";
+final.innerHTML=`<h2>Resultado final</h2><p><b>${nota} / 50</b></p><p><b>${nota>=25?"APROBADO":"SUSPENSO"}</b></p>`;
+}
+</script>
+</body>
+</html>
